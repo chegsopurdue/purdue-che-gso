@@ -1,20 +1,20 @@
 // pages/activities/sports.jsx
 import ActivityLayout from '../../components/ActivityLayout'
 import Gallery from '../../components/Gallery'
-import prefix from '../../utils/prefix'
+import { photos } from '../../utils/photos'
 
-const photos = [
-    `${prefix}/images/sports/basketball.JPEG`,
-    `${prefix}/images/sports/soccer.JPEG`,
-    `${prefix}/images/sports/climbing.JPEG`,
-    `${prefix}/images/sports/bowling.JPEG`,
-  ]
+const gallery = photos('sports', [
+  ['basketball.JPEG', 'Six players with basketballs under the hoop'],
+  ['soccer.JPEG', 'A group photo on an indoor soccer field'],
+  ['climbing.JPEG', 'A group in front of the climbing wall'],
+  ['bowling.JPEG', 'A large group of students at a bowling alley'],
+])
 
 export default function Sports() {
   return (
     <ActivityLayout
       title="Sports"
-      icon="⚽"
+      photo={gallery.find((p) => p.src.endsWith('climbing.JPEG'))}
       intro="The GSO organizes sporting events of all kinds to keep the graduate community active and connected outside the lab."
     >
       <div className="actSection">
@@ -37,8 +37,8 @@ export default function Sports() {
       </div>
 
       <div className="actSection">
-        <h2>Gallery</h2>
-        <Gallery photos={photos} />
+        <h2>Photos</h2>
+        <Gallery photos={gallery} />
       </div>
 
     </ActivityLayout>

@@ -1,19 +1,20 @@
 // pages/activities/outreach.jsx
 import ActivityLayout from '../../components/ActivityLayout'
 import Gallery from '../../components/Gallery'
-import prefix from '../../utils/prefix'
+import { photos } from '../../utils/photos'
 
-const photos = [
-    `${prefix}/images/outreach/murdock-1.JPEG`,
-    `${prefix}/images/outreach/murdock-2.JPEG`,
-    `${prefix}/images/outreach/murdock-3.JPEG`,
-    `${prefix}/images/outreach/murdock-4.JPEG`,]
+const gallery = photos('outreach', [
+  ['murdock-1.JPEG', 'Three volunteers holding up invisible ink drawings at their table'],
+  ['murdock-2.JPEG', 'Volunteers showing a science experiment to a child'],
+  ['murdock-3.JPEG', 'The volunteer team in the school gym'],
+  ['murdock-4.JPEG', 'Four volunteers in an elementary school classroom'],
+])
 
 export default function Outreach() {
   return (
     <ActivityLayout
       title="Outreach"
-      icon="🌍"
+      photo={gallery.find((p) => p.src.endsWith('murdock-3.JPEG'))}
       intro="The GSO connects Purdue ChE graduate students with the local community through science education and environmental initiatives."
     >
       <div className="actSection">
@@ -39,8 +40,8 @@ export default function Outreach() {
       </div>
 
       <div className="actSection">
-        <h2>Gallery</h2>
-        <Gallery photos={photos} />
+        <h2>Photos</h2>
+        <Gallery photos={gallery} />
       </div>
 
     </ActivityLayout>

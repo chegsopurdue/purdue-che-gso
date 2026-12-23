@@ -1,143 +1,268 @@
 :root {
-  --gold: #daaa00;
-  --gold-light: #ebd99f;
-  --black: #000000;
-  --navy-mid: #1A2540;
-  --white: #ffffff;
-  --off: #FAFAF6;
-  --text-dark: #1A1A1A;
-  --text-mid: #4A4A4A;
-  --text-muted: #7A7A7A;
-  --border: #E8E0CC;
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
+  --gold: #daaa00;       /* fills, and text on black only: too faint on white */
+  --dust: #ebd99f;
+  --black: #000;
+  --white: #fff;
+  --ink: #1a1a1a;
+  --mid: #4a4a4a;
+  --cream: #e8e4d8;      /* body text on black */
+  --rule: #d9d4c5;
+  --font: 'DM Sans', system-ui, sans-serif;
+  --pad: clamp(20px, 4vw, 56px);
+  --section: clamp(56px, 7vw, 96px);
+  /* Lines a full-width panel's text up with .wrap */
+  --edge: max(var(--pad), calc((100vw - 1280px) / 2 + var(--pad)));
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  min-width: 0;
 }
 
-html, body {
-  font-family: var(--font-body);
-  background: var(--off);
-  color: var(--text-dark);
+html {
+  scroll-padding-top: 88px;
+}
+
+/* Keep the page still behind an open photo or contact card */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  font: 400 17px/1.6 var(--font);
+  color: var(--ink);
+  background: var(--white);
   -webkit-font-smoothing: antialiased;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
+  overflow-x: clip;
 }
 
 img {
   display: block;
-  max-width: 100%;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
 }
 
-/* Utility */
-.section {
-  padding: 3rem 2rem;
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
 }
 
-.section-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 1.75rem;
+ul, ol {
+  list-style: none;
 }
 
-.section-title {
-  font-family: var(--font-display);
-  font-size: 48px;
-  font-weight: 700;
-  color: var(--gold);
-}
-
-.section-link {
-  font-size: 16px;
-  color: var(--gold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+button {
+  font: inherit;
+  color: inherit;
   cursor: pointer;
 }
 
-.section-link:hover {
-  text-decoration: underline;
+h1, h2, h3 {
+  text-wrap: balance;
 }
 
-/* Activity page sections */
-.actSection {
-  margin-bottom: 3rem;
+h1, h2 {
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
 }
 
-.actSection h2 {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--gold);
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border);
+h1 {
+  font-size: clamp(36px, 4.4vw, 62px);
 }
 
-.actSection h3 {
-  font-size: 15px;
+h2 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+h3 {
+  font-size: 20px;
   font-weight: 600;
-  color: var(--text-dark);
-  margin: 1.25rem 0 0.5rem;
+  line-height: 1.3;
+}
+
+p {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}
+
+:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+/* Layout */
+.wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 12px;
+  z-index: 200;
+  padding: 12px;
+  background: var(--white);
+}
+
+.skip:focus {
+  left: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 2px solid var(--black);
+  border-radius: 3px;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+.btn-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+}
+
+.btn-gold:hover {
+  background: var(--dust);
+  border-color: var(--dust);
+}
+
+.btn-line {
+  background: transparent;
+  color: var(--black);
+}
+
+.btn-line:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* Page sections with the heading on the left and content on the right */
+.actSection {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: clamp(32px, 6vw, 96px);
+  padding-block: clamp(36px, 4vw, 56px);
+  border-top: 2px solid var(--black);
+}
+
+.actSection:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.actSection > * {
+  grid-column: 2;
+}
+
+.actSection > h2 {
+  grid-column: 1;
+  grid-row: 1 / span 12;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.15;
 }
 
 .actSection p {
-  font-size: 14px;
-  color: var(--text-mid);
-  line-height: 1.8;
-  margin-bottom: 0.75rem;
+  max-width: 56ch;
+}
+
+.actSection h3 {
+  margin-bottom: 6px;
+}
+
+.actSection h3:not(:nth-child(2)) {
+  margin-top: 28px;
+}
+
+.actSection p + p {
+  margin-top: 14px;
 }
 
 .actSection ul {
-  padding-left: 1.25rem;
-  margin-bottom: 0.75rem;
+  margin-top: 12px;
 }
 
 .actSection ul li {
-  font-size: 14px;
-  color: var(--text-mid);
-  line-height: 1.8;
-  margin-bottom: 0.25rem;
+  max-width: 65ch;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .actLink {
-  color: var(--gold);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.actLink:hover {
-  text-decoration: underline;
-}
-
-.calendarBox {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--gold);
-  border-radius: 8px;
-  padding: 1.25rem 1.5rem;
-  margin-top: 3rem;
-}
-
-.calendarBox h3 {
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  margin-top: 8px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 0.5rem;
 }
 
-.calendarBox p {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.7;
+@media (max-width: 760px) {
+  .btns .btn {
+    flex: 1 1 auto;
+  }
+
+  .actSection {
+    display: block;
+  }
+
+  .actSection > h2 {
+    margin-bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

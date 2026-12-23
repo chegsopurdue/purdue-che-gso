@@ -3,11 +3,21 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Every morning, so new Google Calendar events reach the home page
+  schedule:
+    - cron: '17 9 * * *'
+  # Adds a "Run workflow" button on the Actions tab
+  workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
+
+# One deploy at a time
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   deploy:

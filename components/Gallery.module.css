@@ -1,73 +1,108 @@
-/* components/Gallery.module.css */
-.grid {
+.grid.grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
-  margin-top: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.grid.grid li {
+  max-width: none;
+  padding: 0;
+  border: 0;
 }
 
 .item {
-  overflow: hidden;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  aspect-ratio: 4/3;
   position: relative;
-  cursor: pointer;
+  display: block;
+  width: 100%;
+  background: var(--rule);
+  border: 0;
+  overflow: hidden;
 }
 
 .photo {
-  width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.2s;
+  aspect-ratio: 4 / 3;
 }
 
 .item:hover .photo {
-  transform: scale(1.04);
+  opacity: 0.88;
 }
 
-/* Lightbox */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.9);
+/* Viewer fills the screen, so the buttons stay put from photo to photo */
+.dialog {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 16px;
+  background: rgb(0 0 0 / 0.94);
+  color: var(--white);
+  border: 0;
+  overflow: hidden;
+}
+
+.dialog[open] {
+  display: grid;
+  grid-template: '. . close' 52px 'prev photo next' minmax(0, 1fr) '. . .' 52px / 52px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.dialog :focus-visible {
+  outline-color: var(--gold);
+}
+
+.figure {
+  grid-area: photo;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
-  cursor: pointer;
+  height: 100%;
+  min-height: 0;
 }
 
-.lightboxImg {
-  max-width: 90vw;
-  max-height: 90vh;
-  object-fit: contain;
-  border-radius: 4px;
+.large {
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+}
+
+.control:hover {
+  background: var(--white);
+  color: var(--black);
 }
 
 .close {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  background: none;
-  border: 1px solid rgba(255,255,255,0.4);
-  color: white;
-  font-size: 16px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  grid-area: close;
 }
 
-.close:hover {
-  background: rgba(255,255,255,0.1);
+.prev {
+  grid-area: prev;
 }
 
-@media (max-width: 768px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
+.next {
+  grid-area: next;
+}
+
+@media (max-width: 760px) {
+  .grid.grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Arrows go under the photo so it can use the full width */
+  .dialog[open] {
+    grid-template: '. . close' 52px 'photo photo photo' minmax(0, 1fr) 'prev . next' 52px / 52px minmax(0, 1fr) 52px;
   }
 }

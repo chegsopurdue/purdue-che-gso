@@ -1,36 +1,33 @@
-import styles from './SymposiumBanner.module.css'
 import Link from 'next/link'
-/**
- * SymposiumBanner
- *
- * Props:
- *   bgImage – path to background photo for the banner (optional).
- *             Drop a Forney Atrium or campus photo in public/images/
- *             and pass e.g. "/images/forney-atrium.jpg"
- */
-export default function SymposiumBanner({ bgImage }) {
+import Image from 'next/image'
+import { symposium } from '../data/site'
+import { longDate, symposiumStatus, useToday } from '../utils/dates'
+import prefix from '../utils/prefix'
+import styles from './SymposiumBanner.module.css'
+
+export default function SymposiumBanner({ buildDate }) {
+  const status = symposiumStatus(symposium, useToday(buildDate))
+
   return (
-    <div className={styles.banner}>
-      {bgImage && (
-        <div
-          className={styles.bg}
-          style={{ backgroundImage: `url(${bgImage})` }}
-        />
-      )}
-      <div className={styles.overlay} />
-
+    <section className={styles.banner}>
+      <Image
+        src={`${prefix}/images/symposium/photo-5.jpg`}
+        alt="The Forney Hall atrium full of people at the symposium poster session"
+        width={1500}
+        height={1000}
+        className={styles.photo}
+      />
       <div className={styles.content}>
-        {/* <span className={styles.tag}>Annual Event</span> */}
-        <h2 className={styles.title}>Graduate Research Symposium</h2>
+        <h2>Graduate Research Symposium</h2>
         <p className={styles.sub}>
-          Our flagship event — student research seminars, keynote speeches,
-          and poster showcase. Open to all ChE graduate students.
+          Our flagship event: student research seminars, keynote speeches, and a
+          poster showcase. Open to all ChE graduate students.
         </p>
+        <p className={styles.when}>
+          The {symposium.ordinal} annual symposium {status === 'past' ? 'was' : 'is'} {longDate(symposium.date)}.
+        </p>
+        <Link href="/symposium" className="btn">Symposium details</Link>
       </div>
-
-      <Link href="/symposium" className={styles.cta}>
-        Learn More
-      </Link>
-    </div>
+    </section>
   )
 }

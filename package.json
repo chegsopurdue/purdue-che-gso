@@ -6,16 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "postbuild": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
-    "@tabler/icons-react": "^2.47.0",
+    "ical.js": "^2.2.1",
     "next": "^16.2.9",
     "react": "^18",
     "react-dom": "^18"
   },
   "devDependencies": {
     "eslint": "^9",
-    "eslint-config-next": "^16.2.6"
+    "eslint-config-next": "^16.2.6",
+    "sharp": "^0.34.5"
   }
 }

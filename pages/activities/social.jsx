@@ -1,52 +1,52 @@
 // pages/activities/social.jsx
 import ActivityLayout from '../../components/ActivityLayout'
 import Gallery from '../../components/Gallery'
-import prefix from '../../utils/prefix'
+import { photos } from '../../utils/photos'
 
-const photos = {
-  coffeeHour: [
-    `${prefix}/images/social/coffee-1.JPEG`,
-    `${prefix}/images/social/coffee-2.JPEG`,
-    `${prefix}/images/social/coffee-3.JPEG`,
-    `${prefix}/images/social/coffee-4.JPEG`,
-  ],
-  paintNight: [
-    `${prefix}/images/social/paint-1.jpg`,
-    `${prefix}/images/social/paint-2.jpg`,
-    `${prefix}/images/social/paint-3.jpeg`,
-    `${prefix}/images/social/paint-4.jpeg`,
-  ],
-  gameNight: [
-    `${prefix}/images/social/game-1.JPEG`,
-    `${prefix}/images/social/game-2.JPEG`,
-    `${prefix}/images/social/game-3.JPEG`,
-    `${prefix}/images/social/game-4.JPEG`,
-  ],
-  picnic: [
-    `${prefix}/images/social/picnic-1.JPEG`,
-    `${prefix}/images/social/picnic-2.JPEG`,
-    `${prefix}/images/social/picnic-3.JPEG`,
-    `${prefix}/images/social/picnic-4.JPEG`,
-  ],
-  holidays: [
-    `${prefix}/images/social/holiday-1.JPEG`,
-    `${prefix}/images/social/holiday-2.JPEG`,
-    `${prefix}/images/social/holiday-3.JPEG`,
-    `${prefix}/images/social/holiday-4.JPEG`,
-  ],
-  additional: [
-    `${prefix}/images/social/additional-1.JPEG`,
-    `${prefix}/images/social/additional-2.JPEG`,
-    `${prefix}/images/social/additional-3.JPEG`,
-    `${prefix}/images/social/additional-4.JPEG`,
-  ],
+const galleries = {
+  coffeeHour: photos('social', [
+    ['coffee-1.JPEG', 'Coffee Hour in the atrium, seen from above'],
+    ['coffee-2.JPEG', 'Students chatting around a table at Coffee Hour'],
+    ['coffee-3.JPEG', 'Boxes of coffee set out on a table'],
+    ['coffee-4.JPEG', 'Students sitting around a table in the atrium'],
+  ]),
+  paintNight: photos('social', [
+    ['paint-1.jpg', 'Students decorating cookies together'],
+    ['paint-2.jpg', 'A table of Halloween cookies and frosting, seen from above'],
+    ['paint-3.jpeg', 'Students painting ornaments in the atrium'],
+    ['paint-4.jpeg', 'A plate of painted holiday ornaments'],
+  ]),
+  gameNight: photos('social', [
+    ['game-1.JPEG', 'Students waiting for Game Night to start'],
+    ['game-2.JPEG', 'Players in the middle of a card game'],
+    ['game-3.JPEG', 'A full classroom on Trivia Night'],
+    ['game-4.JPEG', 'Players waving at the end of Game Night'],
+  ]),
+  picnic: photos('social', [
+    ['picnic-1.JPEG', 'Friends posing at a picnic table under a park shelter'],
+    ['picnic-2.JPEG', 'Organizers behind the food table at the picnic'],
+    ['picnic-3.JPEG', 'Students serving themselves food at the picnic'],
+    ['picnic-4.JPEG', 'A group photo under the park shelter'],
+  ]),
+  holidays: photos('social', [
+    ['holiday-1.JPEG', 'A selfie at Holi with faces covered in colored powder'],
+    ['holiday-2.JPEG', 'Students in color-splashed shirts at Holi'],
+    ['holiday-3.JPEG', 'Red envelopes laid out for Lunar New Year'],
+    ['holiday-4.JPEG', 'Three students eating dumplings together'],
+  ]),
+  additional: photos('social', [
+    ['additional-1.JPEG', 'Students gathered around a bonfire at night'],
+    ['additional-2.JPEG', 'Four students holding small treat bags'],
+    ['additional-3.JPEG', 'Friendsgiving dishes spread along a table'],
+    ['additional-4.JPEG', 'GSO members standing together in front of a park shelter'],
+  ]),
 }
 
 export default function Social() {
   return (
     <ActivityLayout
       title="Social and Cultural Events"
-      icon="🎉"
+      photo={galleries.holidays[1]}
       intro="The GSO organizes a wide variety of social and cultural events throughout the year to bring the graduate community together and make life at Purdue more fun."
     >
       <div className="actSection">
@@ -56,7 +56,7 @@ export default function Social() {
           relaxing atmosphere, free coffee, and great conversations. Occasionally
           the coffee is accompanied with tea or hot chocolate!
         </p>
-        <Gallery photos={photos.coffeeHour} />
+        <Gallery photos={galleries.coffeeHour} />
       </div>
 
       <div className="actSection">
@@ -66,7 +66,7 @@ export default function Social() {
           artists. Whether it is painting on a canvas or decorating a cookie with
           frosting, it is always a good time.
         </p>
-        <Gallery photos={photos.paintNight} />
+        <Gallery photos={galleries.paintNight} />
       </div>
 
       <div className="actSection">
@@ -76,7 +76,7 @@ export default function Social() {
           the winners. A great way to unwind and get to know fellow grad
           students outside the lab.
         </p>
-        <Gallery photos={photos.gameNight} />
+        <Gallery photos={galleries.gameNight} />
       </div>
 
       <div className="actSection">
@@ -86,7 +86,7 @@ export default function Social() {
           the diversity of our community. It is a great opportunity to enjoy the outdoors,
           share delicious food, and have fun with the ChE community.
         </p>
-        <Gallery photos={photos.picnic} />
+        <Gallery photos={galleries.picnic} />
       </div>
 
       <div className="actSection">
@@ -96,7 +96,7 @@ export default function Social() {
           commemorating cultural holidays, such as Lunar New Year and Holi.
           These events are a great way to celebrate the diversity of our community.
         </p>
-        <Gallery photos={photos.holidays} />
+        <Gallery photos={galleries.holidays} />
       </div>
 
       <div className="actSection">
@@ -106,7 +106,7 @@ export default function Social() {
           including s&rsquo;mores under the stars, Friendsgiving, ice skating,
           and much more. Check the GSO calendar for upcoming events!
         </p>
-        <Gallery photos={photos.additional} />
+        <Gallery photos={galleries.additional} />
       </div>
       
     </ActivityLayout>

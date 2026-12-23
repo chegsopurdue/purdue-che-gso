@@ -1,379 +1,141 @@
-/* styles/Symposium.module.css */
-
-/* Hero */
-.hero {
-  background: var(--black);
-  border-bottom: 3px solid var(--gold);
-  padding: 3.5rem 2rem;
-}
-
-.heroInner {
-  max-width: 800px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.heroMeta {
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.date {
+  margin: 18px 0 24px;
   color: var(--gold);
-  margin-bottom: 0.5rem;
-}
-
-.heroTitle {
-  font-family: var(--font-display);
-  font-size: 38px;
-  font-weight: 900;
-  color: var(--gold);
-  margin-bottom: 0.4rem;
-}
-
-.heroSchool {
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.7);
-  margin-bottom: 1.5rem;
-}
-
-.heroDate {
-  font-family: var(--font-display);
-  font-size: 52px;
-  font-weight: 900;
-  color: var(--white);
-  line-height: 1;
-  margin-bottom: 0.75rem;
-}
-
-.heroDeadline {
-  font-size: 14px;
-  color: rgba(255,255,255,0.75);
-}
-
-.heroDeadline strong {
-  color: var(--gold);
-}
-
-/* About row */
-.aboutRow {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2rem;
-  align-items: start;
-  padding: 2.5rem 2rem;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.sectionTitle {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--gold);
-  margin-bottom: 0.75rem;
-}
-
-.aboutText p {
-  font-size: 16px;
-  color: var(--text-mid);
-  line-height: 1.7;
-}
-
-.costCard {
-  background: var(--black);
-  border: 2px solid var(--gold);
-  border-radius: 8px;
-  padding: 1.5rem;
-  text-align: center;
-  min-width: 180px;
-  max-width: 160px;
-}
-
-.costLabel {
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 0.5rem;
-}
-
-.costAmount {
-  font-family: var(--font-display);
-  font-size: 48px;
-  font-weight: 900;
-  color: var(--gold);
-  line-height: 1;
-  margin-bottom: 0.75rem;
-}
-
-.costNote {
-  font-size: 11px;
-  color: rgba(255,255,255,0.6);
-  line-height: 1.5;
-}
-
-/* Three columns */
-.threeCol {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  padding: 0 2rem 3rem;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.colCard {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--gold);
-  border-radius: 8px;
-  padding: 1.5rem;
-}
-
-.colTitle {
-  font-size: 14px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--white);
-  background: var(--gold);
-  padding: 5px 12px;
-  border-radius: 3px;
-  display: inline-block;
-  margin-bottom: 1.1rem;
-}
-
-/* Schedule */
-.dayLabel {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--gold);
-  margin-bottom: 0.6rem;
-}
-
-.scheduleList {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.scheduleItem {
-  display: flex;
-  flex-direction: column;
-  font-size: 14px;
-}
-
-.scheduleTime {
-  color: var(--text-muted);
-  font-size: 11px;
-}
-
-.scheduleEvent {
-  color: var(--text-dark);
-}
-
-.scheduleBold {
-  color: var(--text-dark);
-  font-weight: 600;
-}
-
-/* Register */
-.registerList {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  margin-bottom: 1.25rem;
-  font-size: 14px;
-  color: var(--text-mid);
-  line-height: 1.5;
-}
-
-.registerIcon {
-  margin-right: 8px;
-}
-
-.registerLink {
-  color: var(--gold);
-  text-decoration: none;
-  word-break: break-all;
-}
-
-.registerLink:hover {
-  text-decoration: underline;
-}
-
-.contactBox {
-  background: var(--off);
-  border-left: 3px solid var(--gold);
-  padding: 0.75rem 1rem;
-  font-size: 14px;
-  color: var(--text-mid);
-  line-height: 1.6;
-  margin-bottom: 1rem;
-  border-radius: 0 4px 4px 0;
-}
-
-.addressBox {
-  background: var(--off);
-  border-left: 3px solid var(--gold);
-  padding: 0.75rem 1rem;
-  font-size: 14px;
-  color: var(--text-mid);
-  line-height: 1.6;
-  border-radius: 0 4px 4px 0;
-}
-
-.contactTitle {
-  font-weight: 600;
-  color: var(--gold);
-  margin-bottom: 4px;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-/* Includes */
-.includesRow {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.includeItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 6px;
-  font-size: 14px;
-  color: var(--text-muted);
-  flex: 1;
-}
-
-.includeItem span:first-child {
   font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
-/* Topics */
-.topicsList {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.note {
+  margin-top: 16px;
+  color: var(--cream);
 }
 
-.topicItem {
+/* Cost, waiver, venue */
+.facts {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.factsList {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.5fr;
+  gap: 0 40px;
+  padding-block: 28px;
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.facts .cost {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* Schedule and details */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 56px clamp(32px, 6vw, 96px);
+}
+
+.title {
+  margin-bottom: 18px;
+  font-size: clamp(28px, 3.2vw, 38px);
+}
+
+.next {
+  margin-top: 52px;
+}
+
+.day {
+  margin: 28px 0 10px;
+}
+
+.next + .day {
+  margin-top: 0;
+}
+
+.schedule,
+.list {
+  border-top: 2px solid var(--black);
+}
+
+.schedule li,
+.list li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.schedule li {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.schedule strong {
+  font-weight: 600;
+}
+
+.time {
+  color: var(--mid);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.contact {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  color: var(--text-dark);
-  font-weight: 500;
+  gap: 18px;
 }
 
-.topicDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gold);
-  flex-shrink: 0;
-}
-
-@media (max-width: 768px) {
-  .threeCol {
-    grid-template-columns: 1fr;
-  }
-
-  .aboutRow {
-    grid-template-columns: 1fr;
-  }
-
-  .heroDate {
-    font-size: 36px;
-  }
-}
-
-/* Gallery */
-.gallery {
-  padding: 2.5rem 2rem 3rem;
-  max-width: 1100px;
-  margin: 0 auto;
-  border-top: 1px solid var(--border);
-}
-
-.galleryTabs {
+.contact a {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
 }
 
-.galleryTab {
-  padding: 6px 18px;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  border: 1px solid var(--border);
+.contactPhoto {
+  flex: none;
+  width: 110px;
+  height: 140px;
   border-radius: 3px;
-  background: var(--white);
-  color: var(--text-muted);
-  cursor: pointer;
+  object-position: 50% 15%;
 }
 
-.galleryTab:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+.gallery {
+  padding-bottom: var(--section);
 }
 
-.galleryTabActive {
-  background: var(--gold);
-  color: var(--white);
-  border-color: var(--gold);
-}
+@media (max-width: 760px) {
+  .factsList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 22px;
+  }
 
-.galleryGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
-}
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-.galleryItem {
-  overflow: hidden;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  aspect-ratio: 4/3;
-  position: relative;
-}
+  .schedule li {
+    grid-template-columns: 138px minmax(0, 1fr);
+    gap: 14px;
+  }
 
-.galleryPhoto {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.2s;
-}
-
-.galleryItem:hover .galleryPhoto {
-  transform: scale(1.04);
-}
-
-.galleryHint {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-top: 1rem;
-}
-
-.galleryHint code {
-  background: var(--off);
-  padding: 1px 6px;
-  border-radius: 3px;
-  font-size: 11px;
-}
-
-@media (max-width: 768px) {
-  .galleryGrid {
-    grid-template-columns: repeat(2, 1fr);
+  .time {
+    font-size: 15px;
+    line-height: 1.8;
   }
 }

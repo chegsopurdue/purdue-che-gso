@@ -1,25 +1,14 @@
-// components/ActivityLayout.jsx
-import Head from 'next/head'
-import Navbar from './Navbar'
-import Footer from './Footer'
-import styles from './ActivityLayout.module.css'
+import Layout from './Layout'
+import PageHeader from './PageHeader'
 
-export default function ActivityLayout({ title, icon, intro, children }) {
+/** Shared layout for /activities/* pages. `photo` is { src, alt }. */
+export default function ActivityLayout({ title, intro, photo, children }) {
   return (
-    <>
-      <Head>
-        <title>{title} — Purdue ChE GSO</title>
-      </Head>
-      <Navbar />
-      <main>
-        <div className={styles.pageHeader}>
-          <span className={styles.icon}>{icon}</span>
-          <h1 className={styles.pageTitle}>{title}</h1>
-          {intro && <p className={styles.intro}>{intro}</p>}
-        </div>
-        <div className={styles.content}>{children}</div>
-      </main>
-      <Footer />
-    </>
+    <Layout title={`${title} — Purdue ChE GSO`} description={intro}>
+      <PageHeader title={title} intro={intro} photo={photo} />
+      <div className="section">
+        <div className="wrap">{children}</div>
+      </div>
+    </Layout>
   )
 }

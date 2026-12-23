@@ -1,0 +1,186 @@
+.card {
+  width: min(800px, 100vw - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  background: var(--white);
+  color: var(--ink);
+  border: 0;
+  border-top: 10px solid var(--gold);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.card::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.photo {
+  height: 100%;
+  min-height: 380px;
+  object-position: 50% 20%;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dust);
+  font-size: 64px;
+  font-weight: 800;
+}
+
+.body {
+  padding: 32px;
+}
+
+.name {
+  padding-right: 84px;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.role {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.facts {
+  margin: 20px 0;
+  border-block: 1px solid var(--rule);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  min-height: 48px;
+  padding-block: 2px;
+}
+
+.facts > div + div {
+  border-top: 1px solid var(--rule);
+}
+
+.facts dt {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.facts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.bio {
+  font-size: 16px;
+}
+
+.bio + .bio {
+  margin-top: 10px;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-radius: 3px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.close:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* Phone: photo beside the name, details across the full card */
+@media (max-width: 760px) {
+  .inner {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 0 16px;
+    padding: 72px 20px 24px;
+  }
+
+  .photo {
+    height: 132px;
+    min-height: 0;
+  }
+
+  .body {
+    display: contents;
+  }
+
+  .body > * {
+    grid-column: 1 / -1;
+  }
+
+  .body > .heading {
+    grid-column: 2;
+    align-self: center;
+  }
+
+  .name {
+    padding-right: 0;
+    font-size: 25px;
+  }
+
+  .role {
+    font-size: 17px;
+  }
+
+  .close {
+    top: 14px;
+  }
+}
+
+/* Smallest phones: leave room for long names and emails */
+@media (max-width: 360px) {
+  .inner {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  .photo {
+    height: 100px;
+  }
+
+  .name {
+    font-size: 20px;
+  }
+
+  .role,
+  .facts {
+    font-size: 16px;
+  }
+
+  .facts > div {
+    grid-template-columns: 66px minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card[open] {
+    animation: arrive 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}

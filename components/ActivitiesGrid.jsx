@@ -1,35 +1,25 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { activities } from '../data/site'
 import styles from './ActivitiesGrid.module.css'
 
-// Tabler icon map — add more as needed
-const icons = {
-  'goggles': '🥽',
-  'confetti':     '🎉',
-  'school':       '🎓',
-  'leaf':         '🌱',
-  'ball-football':'⚽',
-  'world':        '🌍',
-}
-
 export default function ActivitiesGrid() {
   return (
-    <section className={styles.section}>
-      <div className="section-header">
-        <h2 className="section-title">What We Do</h2>
-        
-      </div>
-      <div className={styles.grid}>
+    <section className={`wrap ${styles.section}`}>
+      <h2>What we do</h2>
+      <ul className={styles.grid}>
         {activities.map((act) => (
-          <Link href={act.href} key={act.name} className={styles.card}>
-            <span className={styles.icon} aria-hidden="true">
-              {icons[act.icon] ?? '◆'}
-            </span>
-            <h3 className={styles.name}>{act.name}</h3>
-            <p className={styles.desc}>{act.desc}</p>
-          </Link>
+          <li key={act.name}>
+            <Link href={act.href} className={styles.link}>
+              <Image src={act.photo} alt={act.alt} width={900} height={600} className={styles.photo} />
+              <div>
+                <h3 className={styles.name}>{act.name}</h3>
+                <p className={styles.desc}>{act.desc}</p>
+              </div>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   )
 }

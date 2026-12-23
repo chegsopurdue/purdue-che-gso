@@ -12,7 +12,7 @@ Built with **Next.js 16** (static export) + plain CSS Modules. No Tailwind, no h
 npm install
 npm run dev        # http://localhost:3000
 npm run lint        # ESLint (eslint-config-next)
-npm run build       # production build, outputs static export to out/
+npm run build       # production build, outputs static export to out/ and shrinks its photos
 ```
 
 ---
@@ -22,11 +22,13 @@ npm run build       # production build, outputs static export to out/
 This is the list a new board should work through at the start of each academic year. Everything here is a content edit — no component code needs to change. After editing, run `npm run dev` to preview, then commit and push to `main` to deploy (see [Deployment](#deployment)).
 
 1. **Officers** — edit the `officers` array in `data/site.js` (names, roles, emails, advisors, bios, photos). Add new officer photos to `public/images/board/` first, then point each officer's `photo` field at the new file. See [Updating Officers](#updating-officers-data-sitejs).
-2. **About page title** — `pages/about.jsx` line 27 has a hardcoded board year, e.g. `<h1 className={styles.pageTitle}>2026-2027 GSO Board</h1>`. Update the year range.
-3. **Symposium page** — `pages/symposium.jsx` has several hardcoded values that change every year: the ordinal/year in the hero (`35th Annual`, `August 20th, 2026`), the sign-up deadline, the `schedule` object, the `$550*` registration cost, the registration link, the symposium contact's name/phone/email, and the `galleryPhotos` array (point it at a new folder under `public/images/symposium/` with that year's photos). See [Symposium Page](#symposium-page-pages-symposiumjsx).
-4. **Activity photos** — drop new event photos into the matching `public/images/<activity>/` folder and add their paths to the `photos` array at the top of that `pages/activities/*.jsx` file. See [Activity galleries](#activity-galleries).
+2. **About page title** — `pages/about.jsx` has a hardcoded board year, `title="2026–2027 GSO Board"`. Update the year range.
+3. **Symposium** — edit the `symposium` object in `data/site.js` (ordinal, date, deadline, registration link, cost, contact, schedule, topics). See [Symposium](#symposium-datasitejs). Its photos are listed at the top of `pages/symposium.jsx`.
+4. **Activity photos** — drop new event photos into the matching `public/images/<activity>/` folder and add each file name with a short description to the list at the top of that `pages/activities/*.jsx` file. See [Activity galleries](#activity-galleries).
 5. **Prospective page** — `pages/prospective.jsx` event descriptions (Block Party, Ice Cream Social, Exam Treats) are evergreen and rarely need edits; only touch them if the events themselves change. Its gallery photos live in `public/images/firstyear/`.
-6. **Nav/footer links and socials** — only if the org's activities, Qualtrics form, calendar, or Instagram/LinkedIn URLs change — edit `navLinks`, `footerLinks`, and `social` in `data/site.js`.
+6. **Nav/footer links and socials** — only if the org's activities, Qualtrics form, calendar, meeting minutes folder, or Instagram/LinkedIn URLs change — edit `activities`, `feedbackForm`, `meetingMinutes`, `calendar`, and `social` in `data/site.js`. The menus and footer follow. The general contact email is `gsoEmail`, the GSO's shared inbox, so it stays the same from year to year.
+
+**During the year**, add events to the GSO Google Calendar. The home page picks them up within a day. See [Events](#events-google-calendar).
 
 The footer copyright year (`© {currentYear} ...` in `components/Footer.jsx`) updates itself automatically — nothing to do there.
 
@@ -36,8 +38,8 @@ The footer copyright year (`© {currentYear} ...` in `components/Footer.jsx`) up
 
 | Route                       | File                                  | Purpose                              |
 |------------------------------|----------------------------------------|---------------------------------------|
-| `/`                          | `pages/index.jsx`                     | Home — hero, ticker, activities grid, symposium banner, calendar, prospective section |
-| `/about`                     | `pages/about.jsx`                     | Officer bios |
+| `/`                          | `pages/index.jsx`                     | Home — photo header, links for each audience, feedback link, upcoming events, activities, symposium, prospective section |
+| `/about`                     | `pages/about.jsx`                     | Officer bios, meeting minutes link |
 | `/symposium`                 | `pages/symposium.jsx`                 | Symposium info page |
 | `/prospective`               | `pages/prospective.jsx`               | Info for prospective students |
 | `/activities/safety`         | `pages/activities/safety.jsx`         | Activity sub-page (uses `ActivityLayout` + `Gallery`) |
@@ -47,44 +49,50 @@ The footer copyright year (`© {currentYear} ...` in `components/Footer.jsx`) up
 | `/activities/sports`         | `pages/activities/sports.jsx`         | Activity sub-page |
 | `/activities/outreach`       | `pages/activities/outreach.jsx`       | Activity sub-page |
 
-Each activity page follows the same pattern: wrap content in `<ActivityLayout title icon intro>` and pass a photo array to `<Gallery>`.
+Each activity page follows the same pattern: wrap content in `<ActivityLayout title intro photo>` and pass a photo list to `<Gallery>`.
 
 ---
 
-## Adding Your Background Photos
+## Photos
 
-The hero and symposium banner are designed to accept real Purdue photos.
+Add photos at any size. `npm run build` shrinks the copies in `out/` (see `scripts/optimize-images.mjs`), and the originals in `public/images/` stay as they are.
 
-### Hero (homepage header)
+### Large photos
 
-1. Drop your photo into `public/images/` — e.g. `public/images/hero-bg.jpg`
-2. Open `pages/index.jsx` and update the `bgImage` prop:
+- **Home page** — `mainPhoto` at the top of `pages/index.jsx`.
+- **Symposium band on the home page** — `components/SymposiumBanner.jsx`.
+- **Activity cards on the home page** — `photo` and `alt` for each entry in `activities`, in `data/site.js`.
+- **Top of each activity page** — the `photo` prop, picked from that page's gallery.
 
-```jsx
-<Hero bgImage="/images/hero-bg.jpg" overlayOpacity={0.55} />
-```
-
-- `overlayOpacity` controls how dark the dark overlay is (0 = fully transparent, 1 = fully black).
-  A value of `0.5–0.6` works well for most outdoor campus photos.
-- The overlay uses a gradient that is darkest at the bottom (where the text sits) and fades out toward the top, so even bright photos stay legible.
-
-### Symposium banner
-
-Same pattern — pass `bgImage` to `<SymposiumBanner>`, prefixed via the `prefix` helper so it resolves correctly under the GitHub Pages base path:
-
-```jsx
-<SymposiumBanner bgImage={`${prefix}/images/forney-atrium.jpg`} />
-```
+Landscape photos of people work best.
 
 ### Activity galleries
 
-Each `pages/activities/*.jsx` file defines a `photos` array of paths (prefixed with `prefix` from `utils/prefix.js`) pointing into `public/images/<activity>/`. Add photos to the matching folder (`public/images/safety/`, `public/images/social/`, etc.) and add the path to that page's `photos` array.
+Each `pages/activities/*.jsx` file lists its photos at the top, with the folder name first:
 
-### Recommended photo specs
-| Use           | Suggested size       | Tips                                    |
-|---------------|----------------------|-----------------------------------------|
-| Hero          | 1920×800px or wider  | Landscape, avoid busy center/left area  |
-| Symposium     | 1600×600px or wider  | Landscape, darker tones work better     |
+```jsx
+const gallery = photos('sports', [
+  ['basketball.JPEG', 'Six players with basketballs under the hoop'],
+])
+```
+
+The second value describes the photo. It is not shown on the page. It is the photo's alt text, which screen readers and search engines use, so say what is happening rather than "Photo 1".
+
+---
+
+## Events (Google Calendar)
+
+The home page reads its events from the public GSO Google Calendar when the site is built. Add, change, or delete events in the calendar only. There is no list to edit here.
+
+- The site rebuilds every morning (about 4 to 5 AM in West Lafayette) and on every push to `main`, so a change can take up to a day to show.
+- To update sooner: GitHub → **Actions** → **Deploy to GitHub Pages** → **Run workflow**.
+- Everything on the calendar appears on the home page, including deadlines. The event title, time, and the first part of the location are shown. Descriptions are not.
+- Repeating, all-day, and multi-day events work. Past events drop off by themselves.
+- With nothing coming up, the page says so and shows the three most recent events.
+- The calendar must stay public. If Google cannot be reached, the build stops with a message and the live site stays as it was.
+- GitHub pauses the morning rebuild after 60 days with no commits to the repo, for example over the summer. If that happens, turn it back on from the **Actions** tab.
+
+If the GSO moves to a different Google account, update `calendar` in `data/site.js`. The code that reads the calendar is in `utils/calendar.js`.
 
 ---
 
@@ -99,26 +107,24 @@ data/site.js
 - `officers` — array of officer objects (`initials`, `name`, `role`, `email`, `advisor`, `photo`, `bio`). Each officer is its own `const` (e.g. `president`, `vicePresident`) collected into the `officers` array at the bottom of the file — add a new `const` block and add it to that array for a new role, or remove one to drop a role. The About page renders them in the order they appear in this array.
   - `photo` should point at a file in `public/images/board/` via the `prefix` helper, e.g. `` `${prefix}/images/board/dany5.jpeg` ``.
   - `bio` and `advisor` are optional — the About page only renders them if present.
-- `activities` — cards shown in the homepage activities grid. `icon` is an icon name from [`@tabler/icons-react`](https://tabler.io/icons); `href` should match one of the `pages/activities/*.jsx` routes.
-- `navLinks` / `footerLinks` — top nav and footer link structure, including the Activities dropdown. Keep these in sync with `activities` and the `pages/activities/*.jsx` files.
+- `activities` — cards shown in the homepage activities grid. `href` should match one of the `pages/activities/*.jsx` routes. The menu and footer read from this list too.
+- `navLinks` / `footerLinks` — top nav and footer link structure.
 - `social` — contact email (mailto link), Instagram, LinkedIn.
 
 Just update the `officers` array (and add new photos to `public/images/board/`) at the start of each academic year. No need to touch any component files.
 
 ---
 
-## Symposium Page (`pages/symposium.jsx`)
+## Symposium (`data/site.js`)
 
-Unlike most content, the symposium page's yearly details are hardcoded directly in JSX rather than pulled from `data/site.js`, since the layout (schedule table, three-column registration info) is bespoke to this page. Each year, edit:
+Edit the `symposium` object each year. The symposium page and the home page both read from it.
 
-- **Hero block** (`heroMeta`, `heroTitle`, `heroDate`, `heroDeadline`) — ordinal/year (`35th Annual`), event date, and sign-up deadline.
-- **`schedule` object** — Thursday/Friday agenda items (`time`, `event`, optional `bold`).
-- **Registration cost** (`costAmount`, `costNote`) and the **registration link** (`href` on "Register here via Purdue Conferences").
-- **Contact box** — current Industry Liaison's name, phone, and email.
-- **`topics` array** — research topic tags shown in the third column.
-- **`galleryPhotos` array** — points at `public/images/symposium/photo-N.jpg`. Add that year's photos to `public/images/symposium/` (a new subfolder per year is fine as long as you update the paths) and update this array.
+- `ordinal`, `date`, `deadline` — dates are `YYYY-MM-DD`.
+- `registerUrl`, `cost` — registration link and price.
+- `contact` — an officer from the same file, plus their symposium title and phone number. `email` is the GSO's shared inbox (`gsoEmail`).
+- `schedule`, `includes`, `topics`, `venue` — page content.
 
-The venue address rarely changes and can be left as-is unless the symposium location moves.
+The page changes by itself: a register button until `deadline`, "registration closed" until `date`, then a link to ask about the next symposium. When the next dates are set, update them and the register button comes back.
 
 ---
 
@@ -131,7 +137,7 @@ The site is hosted on **GitHub Pages** and auto-deploys on every push to `main`.
 Every push to `main` triggers `.github/workflows/deploy.yml`, which:
 1. Checks out the repo and installs dependencies (`npm ci`)
 2. Runs `npm run lint`
-3. Runs `npm run build` → static export to `out/` (via `output: 'export'` in `next.config.js`)
+3. Runs `npm run build` → static export to `out/` (via `output: 'export'` in `next.config.js`), then `postbuild` shrinks the photos in `out/`
 4. Uploads `out/` as a Pages artifact and deploys it via `actions/deploy-pages`
 
 No manual steps needed after the initial GitHub Pages setup (Settings → Pages → Source: **GitHub Actions**).
@@ -146,7 +152,7 @@ This generates the `out/` folder locally. Useful for checking the production bui
 
 ### Base path
 
-`next.config.js` sets `basePath`/`assetPrefix` to `/purdue-che-gso` in production, and `utils/prefix.js` exposes the same value (via `NEXT_PUBLIC_BASE_PATH` in `.env.production`) for use in plain `<img>` paths and data files. If the GitHub Pages repo name ever changes, update both `next.config.js` and `.env.production` to match.
+`next.config.js` sets `basePath`/`assetPrefix` to `/purdue-che-gso` in production, and `utils/prefix.js` exposes the same value (via `NEXT_PUBLIC_BASE_PATH` in `.env.production`) for use in image paths and data files. If the GitHub Pages repo name ever changes, update both `next.config.js` and `.env.production` to match.
 
 ### Environment variables
 
@@ -164,22 +170,26 @@ No secrets are required. GitHub Pages deployment uses the built-in `GITHUB_TOKEN
 ```
 purduechegsoweb/
 ├── components/
-│   ├── Navbar.jsx / .module.css
-│   ├── Hero.jsx / .module.css            ← homepage background photo
-│   ├── Ticker.jsx / .module.css
-│   ├── ActivitiesGrid.jsx / .module.css  ← homepage activity cards
-│   ├── ActivityLayout.jsx / .module.css  ← shared layout for /activities/* pages
-│   ├── Gallery.jsx / .module.css         ← photo gallery used on activity pages
-│   ├── CalendarEmbed.jsx / .module.css   ← Google Calendar embed
-│   ├── SymposiumBanner.jsx / .module.css
-│   ├── ProspectiveSection.jsx / .module.css
-│   └── Footer.jsx / .module.css
+│   ├── Layout.jsx                        ← page title, menu, footer
+│   ├── Navbar.jsx / Footer.jsx
+│   ├── PageHeader.jsx                    ← top of every page
+│   ├── AudiencePaths.jsx                 ← home: links for each audience
+│   ├── EventList.jsx                     ← home: events from Google Calendar
+│   ├── ActivitiesGrid.jsx                ← home: activity photos
+│   ├── SymposiumBanner.jsx               ← home: symposium
+│   ├── ProspectiveSection.jsx            ← home: prospective students
+│   ├── FeedbackBand.jsx                  ← home: feedback form link
+│   ├── ContactCard.jsx                   ← board page: pop-up card with bio
+│   ├── MinutesBand.jsx                   ← board page: meeting minutes link
+│   ├── FirstYearReps.jsx                 ← first-year rep contacts
+│   ├── ActivityLayout.jsx                ← shared layout for /activities/* pages
+│   └── Gallery.jsx                       ← photo grid and viewer
 ├── data/
-│   └── site.js                           ← officers, activities, nav/footer links, socials
+│   └── site.js                           ← officers, activities, symposium, links
 ├── pages/
 │   ├── _app.jsx
 │   ├── _document.jsx                     ← font preconnect/stylesheet links
-│   ├── index.jsx                         ← home, set Hero bgImage here
+│   ├── index.jsx                         ← home, set the main photo here
 │   ├── about.jsx                         ← officer bios
 │   ├── symposium.jsx
 │   ├── prospective.jsx
@@ -195,9 +205,13 @@ purduechegsoweb/
 ├── styles/
 │   ├── globals.css                       ← design tokens (colors, fonts)
 │   ├── About.module.css
-│   ├── Prospective.module.css
 │   └── Symposium.module.css
+├── scripts/
+│   └── optimize-images.mjs               ← shrinks photos in out/ after a build
 ├── utils/
+│   ├── calendar.js                       ← reads events from Google Calendar
+│   ├── dates.js                          ← date formatting, symposium status
+│   ├── photos.js                         ← builds a gallery list
 │   └── prefix.js                         ← exposes NEXT_PUBLIC_BASE_PATH for asset paths
 └── next.config.js
 ```

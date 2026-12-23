@@ -1,20 +1,20 @@
 // pages/activities/sustainability.jsx
 import ActivityLayout from '../../components/ActivityLayout'
 import Gallery from '../../components/Gallery'
-import prefix from '../../utils/prefix'
+import { photos } from '../../utils/photos'
 
-const photos = [
-    `${prefix}/images/sustainability/arborday-1.JPEG`,
-    `${prefix}/images/sustainability/totebag.JPEG`,
-    `${prefix}/images/sustainability/highway.JPEG`,
-    `${prefix}/images/sustainability/arborday-2.JPEG`,
-  ]
+const gallery = photos('sustainability', [
+  ['arborday-1.JPEG', 'Volunteers with tote bags at an Arbor Day tree planting'],
+  ['totebag.JPEG', 'Students holding up the tote bags they decorated'],
+  ['highway.JPEG', 'Volunteers in orange vests behind a road work sign at a highway cleanup'],
+  ['arborday-2.JPEG', 'Volunteers gathered outdoors on Arbor Day'],
+])
 
 export default function Sustainability() {
   return (
     <ActivityLayout
       title="Sustainability Initiatives"
-      icon="🌱"
+      photo={gallery.find((p) => p.src.endsWith('arborday-1.JPEG'))}
       intro="The GSO promotes sustainable practices within the department and actively engages with the broader West Lafayette–Lafayette community through service and environmental initiatives."
     >
       <div className="actSection">
@@ -40,8 +40,8 @@ export default function Sustainability() {
       </div>
 
       <div className="actSection">
-        <h2>Gallery</h2>
-        <Gallery photos={photos} />
+        <h2>Photos</h2>
+        <Gallery photos={gallery} />
       </div>
 
     </ActivityLayout>

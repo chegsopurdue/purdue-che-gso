@@ -1,205 +1,148 @@
-// pages/symposium.jsx
-import Head from 'next/head'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
-import styles from '../styles/Symposium.module.css'
-import { useState } from 'react'
+import { Fragment } from 'react'
 import Image from 'next/image'
-import prefix from '../utils/prefix'
+import Layout from '../components/Layout'
+import PageHeader from '../components/PageHeader'
 import Gallery from '../components/Gallery'
+import { symposium } from '../data/site'
+import { formatDate, longDate, symposiumStatus, today, useToday } from '../utils/dates'
+import { photos } from '../utils/photos'
+import prefix from '../utils/prefix'
+import styles from '../styles/Symposium.module.css'
 
-const schedule = {
-  thursday: [
-    { time: '8:00 AM – 9:00 AM',   event: 'Breakfast', bold: true },
-    { time: '8:30 AM – 11:00 AM',  event: 'Student Presentations (I)', bold: true },
-    { time: '11:00 AM – 12:00 PM', event: 'Keynote Address', bold: true },
-    { time: '12:00 PM – 2:00 PM',  event: 'Poster Session', bold: true },
-    { time: '12:30 PM – 1:30 PM',  event: 'Lunch', bold: true },
-    { time: '2:00 PM – 4:30 PM',   event: 'Student Presentations (II)', bold: true },
-    { time: '6:00 PM',             event: 'Happy Hour + Awards Dinner', bold: true },
-    { time: '',                    event: 'Ripple and Co.' },
-  ],
-  friday: [
-    { time: 'All day', event: 'Interviews (optional)', bold: true },
-  ],
-}
+const { contact, venue } = symposium
+const { officer } = contact
 
-const topics = [
-  'Materials Science',
-  'Pharmaceuticals',
-  'Biotechnology',
-  'Energy and Process Intensification',
-  'Fluid Dynamics and Interfacial Phenomena',
-  'Catalysis and Reaction Engineering',
-]
+const gallery = photos('symposium', [
+  ['photo-1.jpg', 'Visitors reading research posters in the atrium'],
+  ['photo-2.jpg', 'Guests at a dinner table under string lights'],
+  ['photo-3.jpg', 'The poster session seen from the floor above'],
+  ['photo-4.jpg', 'Attendees talking between rows of posters'],
+  ['photo-5.jpg', 'A crowded poster session in the Forney Hall atrium'],
+  ['photo-6.jpg', 'Guests standing and talking at an evening reception'],
+  ['photo-7.jpg', 'A student explaining a research poster to visitors'],
+  ['photo-8.jpg', 'Dinner tables set in a hall with timber beams'],
+])
 
-const galleryPhotos = [
-  `${prefix}/images/symposium/photo-1.jpg`,
-  `${prefix}/images/symposium/photo-2.jpg`,
-  `${prefix}/images/symposium/photo-3.jpg`,
-  `${prefix}/images/symposium/photo-4.jpg`,
-  `${prefix}/images/symposium/photo-5.jpg`,
-  `${prefix}/images/symposium/photo-6.jpg`,
-  `${prefix}/images/symposium/photo-7.jpg`,
-  `${prefix}/images/symposium/photo-8.jpg`,
-]
+export default function Symposium({ buildDate }) {
+  const status = symposiumStatus(symposium, useToday(buildDate))
+  const year = symposium.date.slice(0, 4)
+  const mailto = `mailto:${contact.email}`
 
-export default function Symposium() {
   return (
-    <>
-      <Head>
-        <title>Graduate Research Symposium — Purdue ChE GSO</title>
-      </Head>
+    <Layout
+      title="Graduate Research Symposium — Purdue ChE GSO"
+      description="Companies meet Purdue chemical engineering graduate students at the annual Graduate Research Symposium. Schedule, cost, and registration."
+    >
+      <PageHeader
+        title="Graduate Research Symposium"
+        photo={{ src: `${prefix}/images/symposium/photo-5.jpg`, alt: 'A student explaining a research poster to visitors' }}
+      >
+        <p className={styles.date}>
+          {status === 'past'
+            ? `The ${symposium.ordinal} annual symposium was ${longDate(symposium.date)}`
+            : `${symposium.ordinal} annual: ${formatDate(symposium.date, { weekday: 'long' })}, ${longDate(symposium.date)}`}
+        </p>
+        {status === 'open' && (
+          <>
+            <a href={symposium.registerUrl} target="_blank" rel="noreferrer" className="btn btn-gold">
+              Register your company
+            </a>
+            <p className={styles.note}>Sign up by {longDate(symposium.deadline)}.</p>
+          </>
+        )}
+        {status === 'closed' && (
+          <>
+            <a href={mailto} className="btn btn-gold">Email the organizers</a>
+            <p className={styles.note}>Registration closed {longDate(symposium.deadline)}.</p>
+          </>
+        )}
+        {status === 'past' && (
+          <>
+            <a href={mailto} className="btn btn-gold">Ask about the next symposium</a>
+            <p className={styles.note}>
+              Registration is closed. Contact us and we’ll tell you when the next one opens.
+            </p>
+          </>
+        )}
+      </PageHeader>
 
-      <Navbar />
+      <section className={styles.facts} aria-label="Cost and venue">
+        <dl className={`wrap ${styles.factsList}`}>
+          <div>
+            <dt>{status === 'past' ? `Registration in ${year}` : 'Registration'}</dt>
+            <dd><strong className={styles.cost}>{symposium.cost}</strong>Paid by credit card</dd>
+          </div>
+          <div>
+            <dt>First time attending?</dt>
+            <dd><strong>Ask {officer.name.split(' ')[0]} for a fee waiver</strong>Available to companies attending for the first time</dd>
+          </div>
+          <div>
+            <dt>Where</dt>
+            <dd><strong>{venue.name}</strong>In person at {venue.address}</dd>
+          </div>
+        </dl>
+      </section>
 
-      <main>
-        {/* Hero banner */}
-        <div className={styles.hero}>
-          <div className={styles.heroInner}>
-            <div className={styles.heroMeta}>35th Annual</div>
-            <h1 className={styles.heroTitle}>Graduate Research Symposium</h1>
-            <div className={styles.heroSchool}>Davidson School of Chemical Engineering</div>
-            <div className={styles.heroDate}>August 20th, 2026</div>
-            <div className={styles.heroDeadline}>
-              Sign up by <strong>August 14th, 2026</strong>
+      <section className="section">
+        <div className={`wrap ${styles.columns}`}>
+          <div>
+            <h2 className={styles.title}>About the symposium</h2>
+            <p>
+              The Graduate Research Symposium is an event organized to showcase the research of
+              graduate students at Purdue University’s Davidson School of Chemical Engineering
+              to industrial representatives. The symposium offers graduating students a venue to
+              learn more about the opportunities that your company has to offer.
+            </p>
+
+            <h2 className={`${styles.title} ${styles.next}`}>
+              {status === 'past' ? `${year} schedule` : 'Tentative schedule'}
+            </h2>
+            {symposium.schedule.map(({ day, items }) => (
+              <Fragment key={day}>
+                <h3 className={styles.day}>{day}</h3>
+                <ul className={styles.schedule}>
+                  {items.map((item) => (
+                    <li key={item.event}>
+                      <span className={styles.time}>{item.time}</span>
+                      <strong>{item.event}</strong>
+                    </li>
+                  ))}
+                </ul>
+              </Fragment>
+            ))}
+          </div>
+
+          <div>
+            <h2 className={styles.title}>What’s included</h2>
+            <ul className={styles.list}>
+              {symposium.includes.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+
+            <h2 className={`${styles.title} ${styles.next}`}>Research topics</h2>
+            <ul className={styles.list}>
+              {symposium.topics.map((topic) => <li key={topic}>{topic}</li>)}
+            </ul>
+
+            <h2 className={`${styles.title} ${styles.next}`}>Questions?</h2>
+            <div className={styles.contact}>
+              <Image src={officer.photo} alt="" width={220} height={260} className={styles.contactPhoto} />
+              <div>
+                <h3>{officer.name}</h3>
+                <p>{contact.title}</p>
+                <a href={mailto}>{contact.email}</a>
+                <a href={`tel:+1${contact.phone.replace(/\D/g, '')}`}>{contact.phone}</a>
+              </div>
             </div>
           </div>
         </div>
-
-        {/* About + Registration cost */}
-        <section className={styles.aboutRow}>
-          <div className={styles.aboutText}>
-            <h2 className={styles.sectionTitle}>About the Symposium</h2>
-            <p>
-              The Graduate Research Symposium is an event organized to showcase the research of 
-              graduate students at Purdue University’s Davidson School of Chemical Engineering 
-              to industrial representatives. The symposium offers graduating students a venue to 
-              learn more about the opportunities that your company has to offer. 
-            </p>
-          </div>
-          <div className={styles.costCard}>
-            <div className={styles.costLabel}>Registration Cost</div>
-            <div className={styles.costAmount}>$550*</div>
-            <p className={styles.costNote}>
-              *Waiver available for companies attending for the first time.
-              Contact Phin Ariyaphuttarat for more information.
-            </p>
-          </div>
-        </section>
-
-        {/* Three columns: Schedule / How to Register / Topics */}
-        <section className={styles.threeCol}>
-
-          {/* Schedule */}
-          <div className={styles.colCard}>
-            <h2 className={styles.colTitle}>Tentative Schedule</h2>
-
-            <div className={styles.dayLabel}>Thursday</div>
-            <ul className={styles.scheduleList}>
-              {schedule.thursday.map((item, i) => (
-                <li key={i} className={styles.scheduleItem}>
-                  <span className={styles.scheduleTime}>{item.time}</span>
-                  <span className={item.bold ? styles.scheduleBold : styles.scheduleEvent}>
-                    {item.event}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <div className={styles.dayLabel} style={{ marginTop: '1.25rem' }}>Friday</div>
-            <ul className={styles.scheduleList}>
-              {schedule.friday.map((item, i) => (
-                <li key={i} className={styles.scheduleItem}>
-                  <span className={styles.scheduleTime}>{item.time}</span>
-                  <span className={styles.scheduleEvent}>{item.event}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* How to Register */}
-          <div className={styles.colCard}>
-            <h2 className={styles.colTitle}>How to Register</h2>
-            <ul className={styles.registerList}>
-              <li>
-                <span className={styles.registerIcon}>📍</span>
-                The symposium will be conducted <strong>in person.</strong>
-              </li>
-              <li>
-                <span className={styles.registerIcon}>💳</span>
-                Payment accepted only through <strong>credit card.</strong>
-              </li>
-              <li>
-                <span className={styles.registerIcon}>🔗</span>
-                <a
-                  href="https://web.cvent.com/event/1bf56c20-8163-4e98-8d50-0b83909f41ba/summary"
-                  target="_blank"
-                  rel="noreferrer"
-                  className={styles.registerLink}
-                >
-                  Register here via Purdue Conferences.
-                </a>
-              </li>
-            </ul>
-
-            <div className={styles.contactBox}>
-              <div className={styles.contactTitle}>For queries, contact:</div>
-              <div>Phin Ariyaphuttarat</div> 
-              <div>Industry Liaison Head</div>
-              <div>Phone: (914) 451-9776</div>
-              <a href="mailto:pariyaph@purdue.edu" className={styles.registerLink}>
-                pariyaph@purdue.edu
-              </a>
-            </div>
-
-            <div className={styles.addressBox}>
-              <div className={styles.contactTitle}>Venue</div>
-              <div>Davidson School of Chemical Engineering</div>
-              <div>Forney Hall of Chemical Engineering</div>
-              <div>480 Stadium Mall Drive</div>
-              <div>West Lafayette, Indiana 47907</div>
-            </div>
-          </div>
-
-          {/* Topics + Includes */}
-          <div className={styles.colCard}>
-            <h2 className={styles.colTitle}>Registration Includes</h2>
-            <div className={styles.includesRow}>
-              <div className={styles.includeItem}>
-                <span>📄</span>
-                <span>Info Pamphlets</span>
-              </div>
-              <div className={styles.includeItem}>
-                <span>📖</span>
-                <span>Abstract &amp; Resume Booklets</span>
-              </div>
-              <div className={styles.includeItem}>
-                <span>🎤</span>
-                <span>Presentations &amp; Posters</span>
-              </div>
-            </div>
-
-            <h2 className={styles.colTitle} style={{ marginTop: '1.5rem' }}>Topics</h2>
-            <ul className={styles.topicsList}>
-              {topics.map((t) => (
-                <li key={t} className={styles.topicItem}>
-                  <span className={styles.topicDot} />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-        </section>
-      </main>
-
-      <section style={{ padding: '2.5rem 2rem', maxWidth: '1100px', margin: '0 auto' }}>
-        <h2 className={styles.sectionTitle}>Previous Symposia</h2>
-        <Gallery photos={galleryPhotos} />
       </section>
 
-      <Footer />
-    </>
+      <section className={`wrap ${styles.gallery}`}>
+        <h2 className={styles.title}>Previous symposia</h2>
+        <Gallery photos={gallery} />
+      </section>
+    </Layout>
   )
 }
+
+export const getStaticProps = () => ({ props: { buildDate: today() } })

@@ -1,20 +1,20 @@
 // pages/activities/co-curricular.jsx
 import ActivityLayout from '../../components/ActivityLayout'
 import Gallery from '../../components/Gallery'
-import prefix from '../../utils/prefix'
+import { photos } from '../../utils/photos'
 
-const photos = [
-    `${prefix}/images/cocurricular/faculty-1.JPEG`,
-    `${prefix}/images/cocurricular/faculty-2.JPEG`,
-    `${prefix}/images/cocurricular/truthbeauty-1.JPEG`,
-    `${prefix}/images/cocurricular/colloquium.JPEG`,
-  ]
+const gallery = photos('cocurricular', [
+  ['faculty-1.JPEG', 'A speaker walking through a faculty application timeline'],
+  ['faculty-2.JPEG', 'Students listening to a seminar in a lecture room'],
+  ['truthbeauty-1.JPEG', 'A speaker presenting at the Truth and Beauty seminar'],
+  ['colloquium.JPEG', 'Students talking beside a row of research posters'],
+])
 
 export default function CoCurricular() {
   return (
     <ActivityLayout
       title="Co-Curricular Events"
-      icon="🎓"
+      photo={gallery.find((p) => p.src.endsWith('colloquium.JPEG'))}
       intro="The GSO organizes academic and professional development events throughout the year to help graduate students grow beyond the lab."
     >
       <div className="actSection">
@@ -46,7 +46,7 @@ export default function CoCurricular() {
           rel="noreferrer"
           className="actLink"
         >
-          Watch the 2020 virtual seminar recording →
+          Watch the 2020 virtual seminar recording
         </a>
 
         <h3>Future Faculty Seminar</h3>
@@ -71,8 +71,8 @@ export default function CoCurricular() {
       </div>
 
       <div className="actSection">
-        <h2>Gallery</h2>
-        <Gallery photos={photos} />
+        <h2>Photos</h2>
+        <Gallery photos={gallery} />
       </div>
 
     </ActivityLayout>
